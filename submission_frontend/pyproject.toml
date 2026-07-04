@@ -1,0 +1,17 @@
+[project]
+name = "personal-finance-frontend"
+version = "0.1.0"
+description = "FastAPI dashboard for Personal Finance Concierge Agent"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "google-adk[gcp]>=2.0.0,<3.0.0",
+    "google-cloud-aiplatform[agent-engines,evaluation]>=1.156.0",
+    "google-cloud-firestore>=2.16.0,<3.0.0",
+    "google-cloud-pubsub>=2.21.0,<3.0.0",
+]
+requires-python = ">=3.11,<3.14"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

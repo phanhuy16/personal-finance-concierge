@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.json
+!eval_dataset.json
+!deployment_metadata.json
+.gemini/

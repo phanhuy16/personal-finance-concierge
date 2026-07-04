@@ -1,0 +1,20 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-east1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/personal-finance-concierge:latest'
+      - '-f'
+      - 'submission_frontend/Dockerfile'
+      - '.'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'us-east1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/personal-finance-concierge:latest']
+
+# After build completes, deploy with:
+#   gcloud run deploy personal-finance-concierge \
+#     --image=us-east1-docker.pkg.dev/data-495608/cloud-run-source-deploy/personal-finance-concierge:latest \
+#     --region=us-east1 --project=data-495608 --platform=managed --quiet
+
+images:
+  - 'us-east1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/personal-finance-concierge:latest'
